@@ -118,7 +118,7 @@ class TestKnowledgeBaseClient:
         }
         result = client.search("kb1", query="q", top_k=5, min_score=0.5, rerank=True)
         service.search.assert_called_once_with(
-            "kb1", {"query": "q", "top_k": 5, "min_score": 0.5, "rerank": True}
+            "kb1", {"query": "q", "top_k": 5, "min_score": 0.5, "rerank_enabled": True}
         )
         assert result.total == 1
         hit = result.search_result_list[0]

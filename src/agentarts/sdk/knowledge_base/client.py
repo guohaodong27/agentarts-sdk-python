@@ -153,6 +153,7 @@ class KnowledgeBaseClient:
             top_k: Return top K most similar results, range 1-1000
             min_score: Minimum similarity threshold (0-1), applied after top_k truncation
             rerank: Enable reranking for better relevance (adds latency), default False
+                (sent as wire field "rerank_enabled" per server contract)
 
         Returns:
             KnowledgeSearchResponse: search_result_list (list[SearchHit]) and total
@@ -168,7 +169,7 @@ class KnowledgeBaseClient:
         if min_score is not None:
             data["min_score"] = min_score
         if rerank is not None:
-            data["rerank"] = rerank
+            data["rerank_enabled"] = rerank
         result = self._ensure_service().search(knowledge_base_id, data)
         return KnowledgeSearchResponse.from_dict(result)
 

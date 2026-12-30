@@ -116,7 +116,7 @@ class AsyncKnowledgeBaseClient:
         if min_score is not None:
             data["min_score"] = min_score
         if rerank is not None:
-            data["rerank"] = rerank
+            data["rerank_enabled"] = rerank
         service = await self._ensure_service()
         result = await service.search(knowledge_base_id, data)
         return KnowledgeSearchResponse.from_dict(result)
