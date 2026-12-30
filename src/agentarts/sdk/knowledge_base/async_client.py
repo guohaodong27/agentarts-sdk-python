@@ -107,7 +107,7 @@ class AsyncKnowledgeBaseClient:
         query: str,
         top_k: int | None = None,
         min_score: float | None = None,
-        rerank: bool | None = None,
+        rerank_enabled: bool | None = None,
     ) -> KnowledgeSearchResponse:
         """Semantic search over a knowledge base (async). See KnowledgeBaseClient.search."""
         data: dict = {"query": query}
@@ -115,8 +115,8 @@ class AsyncKnowledgeBaseClient:
             data["top_k"] = top_k
         if min_score is not None:
             data["min_score"] = min_score
-        if rerank is not None:
-            data["rerank_enabled"] = rerank
+        if rerank_enabled is not None:
+            data["rerank_enabled"] = rerank_enabled
         service = await self._ensure_service()
         result = await service.search(knowledge_base_id, data)
         return KnowledgeSearchResponse.from_dict(result)

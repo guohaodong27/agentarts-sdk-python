@@ -143,7 +143,7 @@ class KnowledgeBaseClient:
         query: str,
         top_k: int | None = None,
         min_score: float | None = None,
-        rerank: bool | None = None,
+        rerank_enabled: bool | None = None,
     ) -> KnowledgeSearchResponse:
         """Semantic search over a knowledge base.
 
@@ -152,8 +152,7 @@ class KnowledgeBaseClient:
             query: Search text (user question), required, length 1-2048
             top_k: Return top K most similar results, range 1-1000
             min_score: Minimum similarity threshold (0-1), applied after top_k truncation
-            rerank: Enable reranking for better relevance (adds latency), default False
-                (sent as wire field "rerank_enabled" per server contract)
+            rerank_enabled: Enable reranking for better relevance (adds latency), default False
 
         Returns:
             KnowledgeSearchResponse: search_result_list (list[SearchHit]) and total
@@ -168,8 +167,8 @@ class KnowledgeBaseClient:
             data["top_k"] = top_k
         if min_score is not None:
             data["min_score"] = min_score
-        if rerank is not None:
-            data["rerank_enabled"] = rerank
+        if rerank_enabled is not None:
+            data["rerank_enabled"] = rerank_enabled
         result = self._ensure_service().search(knowledge_base_id, data)
         return KnowledgeSearchResponse.from_dict(result)
 

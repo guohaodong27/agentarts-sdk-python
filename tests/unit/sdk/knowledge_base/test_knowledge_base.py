@@ -116,7 +116,7 @@ class TestKnowledgeBaseClient:
                 }
             ],
         }
-        result = client.search("kb1", query="q", top_k=5, min_score=0.5, rerank=True)
+        result = client.search("kb1", query="q", top_k=5, min_score=0.5, rerank_enabled=True)
         service.search.assert_called_once_with(
             "kb1", {"query": "q", "top_k": 5, "min_score": 0.5, "rerank_enabled": True}
         )
